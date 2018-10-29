@@ -1,3 +1,5 @@
+# Snag Wiki
+
 TODO: Small description of Snag.
 
 List of pages in the Wiki:
