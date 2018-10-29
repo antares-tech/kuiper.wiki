@@ -1,4 +1,5 @@
-# Project Guidelines &middot; [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/AntaresMetal/snag/issues)
+# Project Guidelines &middot; [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/AntaresMetal/snag/issues) 
+### (Work in Progress)
 > While developing a new project is like rolling on a green field for you, maintaining it is a potential dark twisted nightmare for someone else. 
 Presenting some guidelines that if we try to follow will lay the foundation to a good and maintained codebase. Feel free to discuss with members and add more points to this.
 
@@ -15,20 +16,31 @@ Presenting some guidelines that if we try to follow will lay the foundation to a
 <a name="git-branching"></a>
 ### 1.1 Branch Naming Convention
 
-Each feature, bug, improvement or enhancement shall be carried on a separate *new* branch which follows the naming convention `feature-*` where `*` is the respective issue number. Example, if you are assigned an issue with number `#23`, then create a branch naming `feature-23`.
+Each feature, bug, improvement or enhancement shall be carried on a separate *new* branch which follows the naming convention `feature-*` where `*` is the respective issue number. Example, if you are assigned an issue with the number `#23`, then create a branch naming `feature-23`.
 
-Remember, to avoid conflicts in future always checkout feature branch from latest `master`/`develop`
+Remember, to avoid conflicts in future always checkout feature branch from latest `master`.
 
 <a name="git-pull-request"></a>
 ### 1.2 Pull Requests
 
-To merge your changes to `master` you need to submit a Pull Request in order to be reviewed by atleast 2 reviewers.
+To merge your changes to `master` you need to submit a Pull Request which in order is to be reviewed by at least 2 reviewers.
 
-**NOTE** : Assign at minimum 3 reviewers whenever you request for Review.
+**NOTE**: Request at minimum 3 reviewers whenever you request for Review.
+
+The goals of code review include:
+
+- Reduce the introduction of defects
+- Ensure that code meets acceptable quality levels
+- Ensure that code adheres to project’s architecture, standards, and best practices
+- Share and distribute knowledge
+- Facilitate design discussions
+
+See also [Atlassian's nice writeup](https://www.atlassian.com/agile/code-reviews/).
+
 
 <a name="git-workflow"></a>
 ### 1.3 Git workflow
-Because of most of the reasons above, we use [Feature-branch-workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow) with [Interactive Rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing#the-golden-rule-of-rebasing) and some elements of [Gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) (naming and having a develop branch). The main steps are as follows:
+Because of most of the reasons in [Some Git rules](#some-git-rules), we will practice [Feature-branch-workflow](https://www.atlassian.com/git/tutorials/comparing-workflows#feature-branch-workflow) with [Interactive Rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing#the-golden-rule-of-rebasing) and some elements of [Gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows#gitflow-workflow) (naming and having a develop branch). The main steps are as follows:
 
 * For a new project setup, clone the git repository. __For subsequent features/changes this step should be ignored__.
    ```sh
@@ -49,42 +61,41 @@ Because of most of the reasons above, we use [Feature-branch-workflow](https://w
     
     > `git commit` will start an editor which lets you separate the subject from the body. 
     
-    > Read more about it in *section 1.3*.
-    
     _Tip:_
     > You could use `git add -p` instead, which will give you chance to review all of the introduced changes one by one, and decide whether to include them in the commit or not.
 
 * Sync with remote to get changes you’ve missed.
     ```sh
-    git checkout develop
+    git checkout master
     git pull
     ```
     
     _Why:_
     > This will give you a chance to deal with conflicts on your machine while rebasing (later) rather than creating a Pull Request that contains conflicts.
     
-* Update your feature branch with latest changes from develop by interactive rebase.
+* Update your feature branch with latest changes from `master` by merging latest `master` into your branch.
     ```sh
     git checkout <branchname>
-    git rebase -i --autosquash develop
+    git merge master
     ```
     
     _Why:_
-    > You can use --autosquash to squash all your commits to a single commit. Nobody wants many commits for a single feature in develop branch. [read more...](https://robots.thoughtbot.com/autosquashing-git-commits)
+    > You can use --autosquash to squash all your commits to a single commit. Nobody wants many commits for a single feature in `master` branch. [read more...](https://robots.thoughtbot.com/autosquashing-git-commits)
     
-* If you don’t have conflicts, skip this step. If you have conflicts, [resolve them](https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/)  and continue rebase.
+* If you don’t have conflicts, skip this step. If you have conflicts, [resolve them](https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/)  and continue merge.
     ```sh
     git add <file1> <file2> ...
-    git rebase --continue
+    git commit
     ```
-* Push your branch. Rebase will change history, so you'll have to use `-f` to force changes into the remote branch. If someone else is working on your branch, use the less destructive `--force-with-lease`.
+If you want to abort merge then
     ```sh
-    git push -f
+    git merge --abort
     ```
-    
-    _Why:_
-    > When you do a rebase, you are changing the history on your feature branch. As a result, Git will reject normal `git push`. Instead, you'll need to use the -f or --force flag. [read more...](https://developer.atlassian.com/blog/2015/04/force-with-lease/)
-    
+
+* Push your branch. 
+    ```sh
+    git push 
+    ```    
     
 * Make a Pull Request.
 * Pull request will be accepted, merged and close by a reviewer.
